@@ -6,7 +6,7 @@ import java.io.*;
  * Practice reading raw bytes from a file using FileInputStream.
  * Complete the methods below to read, interpret, and analyze binary data.
  * 
- * @author [Your Name]
+ * @author Bianca Baccay
  */
 public class ByteDetective {
     
@@ -53,20 +53,25 @@ public class ByteDetective {
      */
     public static void readAllBytes() {
         // TODO: Open FileInputStream using try-with-resources
-        
-        // TODO: Create an int variable for the byte value
-        
-        // TODO: Create a counter for total bytes
-        
-        // TODO: Loop while read() doesn't return -1
-        //       Inside loop:
-        //         - Print the byte value
-        //         - Increment counter
-        
-        // TODO: After loop, print total count
-        
-        // TODO: Handle IOException
-        
+        try (DataInputStream input = new DataInputStream(new FileInputStream("mystery.bin"))) {
+            // TODO: Create an int variable for the byte value
+            int byteValue;
+            // TODO: Create a counter for total bytes
+            int count = 0;
+            // TODO: Loop while read() doesn't return -1
+            //       Inside loop:
+            //         - Print the byte value
+            //         - Increment counter
+            while ((byteValue = input.read()) != -1) {
+                System.out.println("Byte Value: " + byteValue);
+                count++;
+            }
+            // TODO: After loop, print total count
+            System.out.println(count);
+            // TODO: Handle IOException
+        } catch (IOException i) {
+            System.out.println("I/O error: " + i.getMessage());
+        }
         System.out.println("TODO: Implement readAllBytes()");
     }
     
@@ -86,6 +91,17 @@ public class ByteDetective {
      */
     public static void displayAsHex() {
         // TODO: Similar structure to readAllBytes()
+        try (DataInputStream input = new DataInputStream(new FileInputStream("mystery.bin"))) {
+            int byteValue;
+            int count = 0;
+            while ((byteValue = input.read()) != -1) {
+                System.out.println("Hex Value: " + String.format("%02X ", byteValue));
+                count++;
+            }
+            System.out.println(count);
+        } catch (IOException i) {
+            System.out.println("I/O error: " + i.getMessage());
+        }
         // TODO: But use String.format("%02X ", byteValue) for display
         
         System.out.println("TODO: Implement displayAsHex()");
@@ -111,6 +127,18 @@ public class ByteDetective {
      */
     public static void attemptAsAscii() {
         // TODO: Same loop pattern
+        try (DataInputStream input = new DataInputStream(new FileInputStream("mystery.bin"))) {
+            int byteValue;
+            int count = 0;
+            while ((byteValue = input.read()) != -1) {
+                System.out.print((char) byteValue);
+                count++;
+            }
+            System.out.println();
+            System.out.println(count);
+        } catch (IOException i) {
+            System.out.println("I/O error: " + i.getMessage());
+        }
         // TODO: Cast to char and print: System.out.print((char) byteValue);
         
         System.out.println("TODO: Implement attemptAsAscii()");
@@ -143,20 +171,41 @@ public class ByteDetective {
         //       int min = 256;  (start higher than any byte)
         //       int max = -1;   (start lower than any byte)
         //       long sum = 0;   (use long to avoid overflow)
-        
+        int count = 0;
+        int min = 256;
+        int max = -1;
+        long sum = 0;
+
         // TODO: Read file with standard loop
         //       Inside loop:
         //         - Increment count
         //         - Update min if byteValue < min
         //         - Update max if byteValue > max
         //         - Add byteValue to sum
-        
+        try (DataInputStream input = new DataInputStream(new FileInputStream("mystery.bin"))) {
+            int byteValue;
+            while ((byteValue = input.read()) != -1) {
+                if (byteValue < min) {
+                    min = byteValue;
+                } else if (byteValue > max) {
+                    max = byteValue;
+                }
+                sum += byteValue;
+                count++;
+            }
+        } catch (IOException i) {
+            System.out.println("I/O error: " + i.getMessage());
+        }
         // TODO: After loop, calculate and display:
         //       - Total bytes (count)
         //       - Min value
         //       - Max value
         //       - Average (sum / count as a double)
-        
+        System.out.println("Total bytes: " + count);
+        System.out.println("Min value: " + min);
+        System.out.println("Max value: " + max);
+        System.out.println("Average: " + (double) (sum / count));
+
         System.out.println("TODO: Implement analyzeFile()");
     }
     
